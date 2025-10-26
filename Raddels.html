@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raddels | Unisex Luxury Streetwear Clothing Brand</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --dark-color: #000;
+            --accent-color: #ff6b6b;
+            --light-bg: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.95) !important;
+            padding: 1rem 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 6px;
+            color: #fff !important;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+        }
+        
+        .navbar-nav .nav-link {
+            color: #fff !important;
+            margin: 0 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: var(--accent-color);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .navbar-nav .nav-link:hover::after {
+            width: 80%;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .nav-icons a {
+            color: #fff;
+            font-size: 1.3rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Video Hero Section */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            object-fit: cover;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: #fff;
+            max-width: 1000px;
+            padding: 0 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+        
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 8rem;
+            font-weight: bold;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            color: #fff;
+            text-shadow: 
+                0 0 10px #fff,
+                0 0 20px #fff,
+                0 0 30px #fff,
+                0 0 40px var(--accent-color),
+                0 0 70px var(--accent-color),
+                0 0 80px var(--accent-color);
+            animation: neonFlicker 3s infinite alternate, fadeInUp 1s ease 0.6s forwards;
+        }
+        
+        @keyframes neonFlicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow: 
+                    0 0 10px #fff,
+                    0 0 20px #fff,
+                    0 0 30px #fff,
+                    0 0 40px var(--accent-color),
+                    0 0 70px var(--accent-color),
+                    0 0 80px var(--accent-color);
+            }
+            20%, 24%, 55% {        
+                text-shadow: none;
+            }
+        }
+        
+        .hero-description {
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.9s forwards;
+        }
+        
+        .btn-hero {
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 50px;
+            background: var(--accent-color);
+            color: #fff;
+            margin: 0 1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.2s forwards, pulse 2s infinite;
+        }
+        
+        .btn-hero:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.8);
+            color: #fff;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(255, 107, 107, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0);
+            }
+        }
+        
+        /* Section Styling */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        /* Category Cards */
+        .category-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 400px;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+        
+        .category-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.7));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 2rem;
+            color: #fff;
+        }
+        
+        .category-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .category-description {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Product Grid */
+        .product-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            margin-bottom: 2rem;
+            background: #fff;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .product-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+            background: #f0f0f0;
+        }
+        
+        .product-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .product-card:hover .product-image-wrapper img {
+            transform: scale(1.1);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #999;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent-color);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            z-index: 5;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-category {
+            color: #999;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .product-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .btn-add-cart {
+            background: var(--dark-color);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            padding: 0.8rem 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn-add-cart:hover {
+            background: var(--accent-color);
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background: var(--light-bg);
+        }
+        
+        .testimonial-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .testimonial-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Blog/News Section */
+        .blog-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: transform 0.4s ease;
+            margin-bottom: 2rem;
+            background: #fff;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .blog-image {
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .blog-content {
+            padding: 2rem;
+        }
+        
+        .blog-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .blog-excerpt {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .blog-link {
+            color: var(--accent-color);
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        
+        .blog-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: #fff;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .social-icons a {
+            color: #fff;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #333;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: #888;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 4rem;
+                letter-spacing: 8px;
+            }
+            
+            .hero-video {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .category-card {
+                height: 300px;
+            }
+            
+            .navbar-brand {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.5rem;
+                letter-spacing: 5px;
+            }
+            
+            .btn-hero {
+                padding: 1rem 2rem;
+                font-size: 0.95rem;
+                margin: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">RADDELS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#new-in">New In</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#shop-women">Women</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#shop-men">Men</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#bestsellers">Best Seller</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#blog">Latest News</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <a href="#"><i class="bi bi-search"></i></a>
+                    <a href="#"><i class="bi bi-person"></i></a>
+                    <a href="#"><i class="bi bi-cart3"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="streetwear-video.mp4" type="video/mp4">
+            <source src="streetwear-video.webm" type="video/webm">
+        </video>
+        <div class="video-overlay"></div>
+        
+        <div class="hero-content">
+            <p class="hero-subtitle">Unisex Luxury Streetwear</p>
+            <h1 class="hero-title">RADDELS</h1>
+            <p class="hero-description">
+                Redefine Your Style, Own Your Vibe
+            </p>
+            <a href="#new-in" class="btn-hero">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- New In Section -->
+    <section class="section" id="new-in">
+        <div class="container">
+            <h2 class="section-title">New In</h2>
+            <p class="section-subtitle">Upgrade your closet with everything trendy and new</p>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&h=800&fit=crop" alt="Hoodies Collection">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Hoodies</h3>
+                            <p class="category-description">Premium comfort meets style</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&h=800&fit=crop" alt="Bottoms Collection">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Bottoms</h3>
+                            <p class="category-description">From cargos to joggers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=800&h=800&fit=crop" alt="Accessories Collection">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Accessories</h3>
+                            <p class="category-description">Complete your look</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Women Section -->
+    <section class="section" id="shop-women" style="background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">Shop Women</h2>
+            <p class="section-subtitle">From everyday essentials to statement pieces</p>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&h=700&fit=crop" alt="Oversized Hoodie">
+                            <span class="product-badge">New</span>
+                        </div>
+                        <div class="product-info">
+                            <p class="product-category">Women's Collection</p>
+                            <h5 class="product-name">Premium Oversized Hoodie</h5>
+                            <p class="product-price">₹2,499</p>
+                            <button class="btn-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=600&h=700&fit=crop" alt="Crop Top">
+                            <span class="product-badge">Trending</span>
+                        </div>
+                        <div class="product-info">
+                            <p class="product-category">Women's Collection</p>
+                            <h5 class="product-name">Graphic Crop Top</h5>
+                            <p class="product-price">₹1,799</p>
+                            <button class="btn-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&h=700&fit=crop" alt="Cargo Pants">
+                        </div>
+                        <div class="product-info">
+                            <p class="product-category">Women's Collection</p>
+                            <h5 class="product-name">Baggy Cargo Pants</h5>
+                            <p class="product-price">₹2,899</p>
+                            <button class="btn-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&h=700&fit=crop" alt="Bomber Jacket">
+                            <span class="product-badge">Sale</span>
+                        </div>
+                        <div class="product-info">
+                            <p class="product-category">Women's Collection</p>
+                            <h5 class="product-name">Classic Bomber Jacket</h5>
+                            <p class="product-price">₹3,999</p>
+                            <button class="btn-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Men Section -->
+    <section class="section" id="shop-men">
+        <div class="container">
+            <h2 class="section-title">Shop Men</h2>
+            <p class="section-subtitle">Uncover the latest in men's fashion</p>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=700&fit=crop" alt="Graphic Tee">
+                            <span class="product-badge">Best Seller</span>
+                        </div>
+                        <div class="product-info">
+                            <p class="product-category">Men's Collection</p>
+                            <h5 class="product-name">Urban Graphic Tee</h5>
+                            <p class="product-price">₹1,499</p>
+                            <button class="btn-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1620799140188-3b2a7c2e0e12?w=600&h=700&fit=crop" alt="Black Hoodie">
+                        </div>
+                        <div class="product-info">
+                            <p class="product-category">Men's Collection</p>
+                            <h5 class="product-name">Premium Black Hoodie</h5>
+                            <p class="product-price">₹2,699</p>
+                            <button class="btn-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1555689502-c4b22d76c56f?w=600&h=700&fit=crop" alt="Tech Joggers">
+                            <span class="product-badge">New</span>
+                        </div>
+                        <div class="product-info">
+                            <p class="product-category">Men's Collection</p>
+                            <h5 class="product-name">Tech Fleece Joggers</h5>
+                            <p class="product-price">₹2,299</p>
+                            <button class="btn-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&h=700&fit=crop" alt="Chunky Sneakers">
+                        </div>
+                        <div class="product-info">
+                            <p class="product-category">Men's Footwear</p>
+                            <h5 class="product-name">Chunky Sneakers</h5>
+                            <p class="product-price">₹4,499</p>
+                            <button class="btn-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers Section -->
+    <section class="section" id="bestsellers" style="background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">Best Seller</h2>
+            <p class="section-subtitle">Handpicked and crafted for you</p>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&h=700&fit=crop" alt="Signature Hoodie">
+                            <span class="product-badge">Popular</span>
+                        </div>
+                        <div class="product-info">
+                            <p class="product-category">Unisex</p>
+                            <h5 class="product-name">Raddels Signature Hoodie</h5>
+                            <p class="product-price">₹2,799</p>
+                            <button class="btn-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&h=700&fit=crop" alt="Premium Cargos">
+                            <span class="product-badge">Hot</span>
+                        </div>
+                        <div class="product-info">
+                            <p class="product-category">Unisex</p>
+                            <h5 class="product-name">Premium Baggy Cargos</h5>
+                            <p class="product-price">₹2,999</p>
+                            <button class="btn-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=700&fit=crop" alt="Glow Tee">
+                        </div>
+                        <div class="product-info">
+                            <p class="product-category">Unisex</p>
+                            <h5 class="product-name">Glow in Dark Tee</h5>
+                            <p class="product-price">₹1,599</p>
+                            <button class="btn-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&h=700&fit=crop" alt="Zipper Jacket">
+                        </div>
+                        <div class="product-info">
+                            <p class="product-category">Unisex</p>
+                            <h5 class="product-name">High Neck Zipper Jacket</h5>
+                            <p class="product-price">₹3,799</p>
+                            <button class="btn-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials">
+        <div class="container">
+            <h2 class="section-title">Customer Reviews</h2>
+            <p class="section-subtitle">What our customers are saying</p>
+            
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="testimonial-text">It was so much worthy than buying a ₹1400 t-shirt from H&M or Zara. The quality was better and was the aesthetic!</p>
+                        <p class="testimonial-author">— Happy Customer</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="testimonial-text">I Just love it. The quality is premium and i bought XS and it fits me best. I have been dying to get a billie ellish tee in India but always worried about quality but you can surely go for this one, and yes it does glow a lil in dark places. The best part of the delivery was it came in proper courier no plastic and the tag in the tee has a quote too…</p>
+                        <p class="testimonial-author">— Verified Buyer</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="testimonial-text">Change your name to quality.com I swear i lovedddddddd the quality so so so much Thanks Raddels</p>
+                        <p class="testimonial-author">— Satisfied Customer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog/News Section -->
+    <section class="section" id="blog">
+        <div class="container">
+            <h2 class="section-title">Latest News</h2>
+            <p class="section-subtitle">Hot off the press: All the latest news in fashion</p>
+            
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&h=500&fit=crop" alt="Y2K Fashion">
+                        </div>
+                        <div class="blog-content">
+                            <h3 class="blog-title">Raddels: The Modern & Minimalist Face of Y2K Fashion</h3>
+                            <p class="blog-excerpt">Can't figure out the best denim for your style? Shopping for the perfect jeans can be frustrating. Read our guide to find your ideal fit and build a strong wardrobe.</p>
+                            <a href="#" class="blog-link">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&h=500&fit=crop" alt="Zipper Jacket">
+                        </div>
+                        <div class="blog-content">
+                            <h3 class="blog-title">Don't Buy a New High-Neck Zipper Jacket Until You Read This!</h3>
+                            <p class="blog-excerpt">Cut through the noise and stand out with the Sapphire Static High Neck Zipper Jacket! The only piece you need to elevate your style.</p>
+                            <a href="#" class="blog-link">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="blog-card">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=800&h=500&fit=crop" alt="Fabric Technology">
+                        </div>
+                        <div class="blog-content">
+                            <h3 class="blog-title">The Fabric Technology Behind Raddels' Masterpieces</h3>
+                            <p class="blog-excerpt">The fashion industry's wasteful fast fashion model burdens conscious consumers, but we now deliver cutting-edge, sustainable styles, so you can choose fashion that's true to your values.</p>
+                            <a href="#" class="blog-link">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="footer-title">RADDELS</h3>
+                    <p>Unisex luxury streetwear clothing brand. Redefining fashion for the modern generation.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-md-2">
+                    <h4 class="footer-title">Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Women</a></li>
+                        <li><a href="#">Men</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">Sale</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-3">
+                    <h4 class="footer-title">Customer Care</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-3">
+                    <h4 class="footer-title">About</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Raddels. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(0, 0, 0, 1)';
+            } else {
+                navbar.style.background = 'rgba(0, 0, 0, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
